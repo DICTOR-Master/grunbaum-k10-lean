@@ -9,7 +9,7 @@ public import Mathlib
 
 **Informal statement.** There is a polyhedron `P` in Euclidean 3-space with these properties.
 
-* `P` is a polyhedron of spherical type in Grünbaum's sense (2010, p. 9): its surface is homeomorphic to a sphere and
+* `P` is a polyhedron of spherical type in Grünbaum's sense (2010, author's version, p. 11): its surface is homeomorphic to a sphere and
   adjacent faces are not coplanar. Here `P` is the solid: a compact set equal to the closure of its interior, whose
   frontier is the union of its 30 parallelogram faces; the 30 faces are distinct, and two faces meet in a common side,
   a common corner, or not at all.
@@ -31,6 +31,13 @@ tiling is a special case, so the main statement here is stronger. The second the
 
 **Witness (in the Solution, not part of the statement).** DICTO's Grünbaum–Escher Triacontahedron (GET B): the
 rhombic triacontahedron less four oblate golden rhombohedra, the union of 16 golden rhombohedra.
+
+**Version 2: GET A and GET B by name.** The definitions `sixAxes`, `sixAxisFace`, `getAFaces` and `getBFaces` give the
+30 faces of GET A and of GET B in the six-axis notation of DICTO's paper #115. `getA_k10` and `getB_k10` state the
+properties above for these two solids. `getA_getB_one_lattice` states that they tile space by the translates of one
+lattice and both have volume `20 + 32φ`. `getA_getB_not_congruent` states that no isometry of space, of either hand,
+carries the corners of GET A onto the corners of GET B. Two controls: GET A does not have every zone of 12 faces, and
+both solids have 32 corners.
 -/
 
 namespace GrunbaumK10
@@ -94,7 +101,7 @@ def MeetProperly (F G : Parallelogram) : Prop :=
 
 /-- `P` is a polyhedron of spherical type with the faces `F`: a compact solid, the closure of its interior, whose
 frontier is the union of the faces and is homeomorphic to a sphere; the faces are non-degenerate and distinct, meet
-properly, and adjacent faces are not coplanar (Grünbaum 2010, p. 9). -/
+properly, and adjacent faces are not coplanar (Grünbaum 2010, author's version, p. 11). -/
 structure IsSphericalPolyhedron {m : ℕ} (P : Set Space) (F : Fin m → Parallelogram) : Prop where
   compact : IsCompact P
   closure_interior : closure (interior P) = P
@@ -164,5 +171,49 @@ def rhombicDodecahedronFaces : Fin 12 → Parallelogram := ![
   ⟨!₂[-1, 1, -1], !₂[1, 1, 1], !₂[1, -1, -1]⟩,
   ⟨!₂[-1, -1, 1], !₂[1, -1, -1], !₂[1, 1, 1]⟩,
   ⟨!₂[-1, -1, -1], !₂[1, -1, 1], !₂[1, 1, -1]⟩]
+
+/-! ## The two solids GET A and GET B (version 2)
+
+The faces of DICTO's Grünbaum–Escher Triacontahedra, given in the six-axis notation of paper #115 (Table 1): the face
+`(p; a b)` is the golden rhombus `p₀e₀ + ⋯ + p₅e₅ + [0,1]eₐ + [0,1]e_b`, where `e₀, …, e₅` are the six 5-fold axes of
+the icosahedron. -/
+
+/-- the six 5-fold axes of the icosahedron `(1,φ,0), (-1,φ,0), (0,1,φ), (0,-1,φ), (φ,0,1), (-φ,0,1)` -/
+noncomputable def sixAxes : Fin 6 → Space := ![
+  !₂[1, Real.goldenRatio, 0], !₂[-1, Real.goldenRatio, 0], !₂[0, 1, Real.goldenRatio],
+  !₂[0, -1, Real.goldenRatio], !₂[Real.goldenRatio, 0, 1], !₂[-Real.goldenRatio, 0, 1]]
+
+/-- the face `(p; a b)`: the parallelogram `Σ pₖ eₖ + [0,1]eₐ + [0,1]e_b` -/
+noncomputable def sixAxisFace (p : Fin 6 → ℤ) (a b : Fin 6) : Parallelogram :=
+  ⟨∑ k, (p k : ℝ) • sixAxes k, sixAxes a, sixAxes b⟩
+
+/-- the 30 faces of GET A -/
+noncomputable def getAFaces : Fin 30 → Parallelogram := ![
+  sixAxisFace ![0, 0, 0, 0, 0, 0] 0 1, sixAxisFace ![0, 0, 0, 0, 0, 0] 0 4, sixAxisFace ![0, 0, 0, 0, 0, 0] 1 5,
+  sixAxisFace ![0, 0, 0, 0, 0, 0] 3 4, sixAxisFace ![0, 0, 0, 0, 0, 0] 3 5, sixAxisFace ![0, 0, 0, 0, 0, 1] 1 3,
+  sixAxisFace ![0, 0, 0, 0, 1, 0] 0 2, sixAxisFace ![0, 0, 0, 0, 1, 0] 2 3, sixAxisFace ![0, 0, 0, 1, 0, 0] 4 5,
+  sixAxisFace ![0, 0, 0, 1, 0, 1] 1 2, sixAxisFace ![0, 0, 0, 1, 0, 1] 2 4, sixAxisFace ![0, 0, 0, 1, 1, 0] 2 5,
+  sixAxisFace ![0, 0, 1, 0, 1, 0] 0 3, sixAxisFace ![0, 0, 1, 1, 0, 1] 1 4, sixAxisFace ![0, 0, 1, 1, 1, 0] 0 1,
+  sixAxisFace ![0, 0, 1, 1, 1, 0] 1 5, sixAxisFace ![0, 1, 0, 0, 0, 0] 0 5, sixAxisFace ![0, 1, 0, 0, 0, 1] 0 2,
+  sixAxisFace ![0, 1, 0, 0, 0, 1] 2 3, sixAxisFace ![0, 1, 1, 0, 0, 1] 0 3, sixAxisFace ![0, 1, 1, 1, 0, 1] 0 4,
+  sixAxisFace ![0, 1, 1, 1, 1, 0] 0 5, sixAxisFace ![1, 0, 0, 0, 0, 0] 1 2, sixAxisFace ![1, 0, 0, 0, 0, 0] 2 4,
+  sixAxisFace ![1, 0, 1, 0, 0, 0] 1 4, sixAxisFace ![1, 0, 1, 0, 1, 0] 1 3, sixAxisFace ![1, 1, 0, 0, 0, 0] 2 5,
+  sixAxisFace ![1, 1, 1, 0, 0, 0] 3 4, sixAxisFace ![1, 1, 1, 0, 0, 0] 3 5, sixAxisFace ![1, 1, 1, 1, 0, 0] 4 5]
+
+/-- the 30 faces of GET B -/
+noncomputable def getBFaces : Fin 30 → Parallelogram := ![
+  sixAxisFace ![0, 0, 0, 0, 0, 0] 0 1, sixAxisFace ![0, 0, 0, 0, 0, 0] 0 4, sixAxisFace ![0, 0, 0, 0, 0, 0] 1 5,
+  sixAxisFace ![0, 0, 0, 0, 0, 0] 4 5, sixAxisFace ![0, 0, 0, 0, 0, 1] 1 3, sixAxisFace ![0, 0, 0, 0, 0, 1] 3 4,
+  sixAxisFace ![0, 0, 0, 0, 1, 0] 0 2, sixAxisFace ![0, 0, 0, 0, 1, 0] 2 3, sixAxisFace ![0, 0, 0, 0, 1, 0] 3 5,
+  sixAxisFace ![0, 0, 0, 1, 0, 1] 1 2, sixAxisFace ![0, 0, 0, 1, 0, 1] 2 4, sixAxisFace ![0, 0, 0, 1, 1, 0] 2 5,
+  sixAxisFace ![0, 0, 1, 0, 1, 0] 0 3, sixAxisFace ![0, 0, 1, 1, 0, 1] 1 4, sixAxisFace ![0, 0, 1, 1, 1, 0] 0 1,
+  sixAxisFace ![0, 0, 1, 1, 1, 0] 1 5, sixAxisFace ![0, 1, 0, 0, 0, 0] 0 5, sixAxisFace ![0, 1, 0, 0, 0, 1] 0 2,
+  sixAxisFace ![0, 1, 0, 0, 0, 1] 2 3, sixAxisFace ![0, 1, 1, 0, 0, 1] 0 3, sixAxisFace ![0, 1, 1, 1, 0, 1] 0 4,
+  sixAxisFace ![0, 1, 1, 1, 1, 0] 0 5, sixAxisFace ![1, 0, 0, 0, 0, 0] 1 2, sixAxisFace ![1, 0, 0, 0, 0, 0] 2 4,
+  sixAxisFace ![1, 0, 1, 0, 0, 0] 1 4, sixAxisFace ![1, 0, 1, 0, 1, 0] 1 3, sixAxisFace ![1, 1, 0, 0, 0, 0] 2 5,
+  sixAxisFace ![1, 1, 1, 0, 0, 0] 4 5, sixAxisFace ![1, 1, 1, 0, 0, 1] 3 4, sixAxisFace ![1, 1, 1, 0, 1, 0] 3 5]
+
+/-- the corners of a list of faces -/
+def cornerSet {m : ℕ} (F : Fin m → Parallelogram) : Set Space := ⋃ i, range (F i).corners
 
 end GrunbaumK10

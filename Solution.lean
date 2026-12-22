@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import GET.Main
+public import GET.A.Compare
 
 @[expose] public section
 
@@ -59,5 +59,49 @@ theorem grunbaum_k10_parallelohedron :
     ∃ (m : ℕ) (P : Set Space) (F : Fin m → Parallelogram),
       IsSphericalPolyhedron P F ∧ IsRhombicMonohedral F ∧ EveryZoneHas F 10 ∧ IsParallelohedron P :=
   ⟨30, GET.PB, GET.FB, GET.PB_spherical, GET.FB_rhombicMonohedral, GET.FB_zones, ⟨lattice GET.bB, GET.PB_tiles⟩⟩
+
+/-- **GET A** (version 2): with the faces `getAFaces`, GET A is a polyhedron of spherical type with 30 congruent golden
+rhombic faces, every zone of exactly 10 faces, that tiles space face to face by the translates of a lattice. -/
+theorem getA_k10 :
+    ∃ (P : Set Space) (b : Fin 3 → Space),
+      IsSphericalPolyhedron P getAFaces ∧ IsRhombicMonohedral getAFaces ∧ (∀ i, (getAFaces i).IsGoldenRhombus) ∧
+      EveryZoneHas getAFaces 10 ∧ LinearIndependent ℝ b ∧ TilesByTranslates P (lattice b) ∧
+      FaceToFace getAFaces (lattice b) := by
+  rw [GET.A.getAFaces_eq]
+  exact ⟨GET.A.PA, GET.bB, GET.A.PA_spherical, GET.A.FA_rhombicMonohedral, GET.A.FA_golden, GET.A.FA_zones,
+    GET.bB_li, GET.A.PA_tiles, GET.A.FA_faceToFace⟩
+
+/-- **GET B** (version 2): the same for the faces `getBFaces` (the witness of `grunbaum_k10`). -/
+theorem getB_k10 :
+    ∃ (P : Set Space) (b : Fin 3 → Space),
+      IsSphericalPolyhedron P getBFaces ∧ IsRhombicMonohedral getBFaces ∧ (∀ i, (getBFaces i).IsGoldenRhombus) ∧
+      EveryZoneHas getBFaces 10 ∧ LinearIndependent ℝ b ∧ TilesByTranslates P (lattice b) ∧
+      FaceToFace getBFaces (lattice b) := by
+  rw [GET.A.getBFaces_eq]
+  exact ⟨GET.PB, GET.bB, GET.PB_spherical, GET.FB_rhombicMonohedral, GET.FB_golden, GET.FB_zones, GET.bB_li,
+    GET.PB_tiles, GET.FB_faceToFace⟩
+
+/-- **One lattice, one volume** (version 2): GET A and GET B tile space by the translates of the same lattice, and both
+have volume `20 + 32φ`. -/
+theorem getA_getB_one_lattice :
+    ∃ (PA PB : Set Space) (b : Fin 3 → Space),
+      IsSphericalPolyhedron PA getAFaces ∧ IsSphericalPolyhedron PB getBFaces ∧ LinearIndependent ℝ b ∧
+      TilesByTranslates PA (lattice b) ∧ TilesByTranslates PB (lattice b) ∧
+      MeasureTheory.volume PA = ENNReal.ofReal (20 + 32 * Real.goldenRatio) ∧
+      MeasureTheory.volume PB = ENNReal.ofReal (20 + 32 * Real.goldenRatio) := by
+  rw [GET.A.getAFaces_eq, GET.A.getBFaces_eq]
+  exact ⟨GET.A.PA, GET.PB, GET.bB, GET.A.PA_spherical, GET.PB_spherical, GET.bB_li, GET.A.PA_tiles, GET.PB_tiles,
+    GET.A.volume_PA_value, GET.A.volume_PB_value⟩
+
+/-- **GET A and GET B are not congruent** (version 2): no isometry of space, of either hand, carries the corners of
+GET A onto the corners of GET B. -/
+theorem getA_getB_not_congruent : ¬ ∃ e : Space ≃ᵢ Space, e '' cornerSet getAFaces = cornerSet getBFaces :=
+  GET.A.not_congruent
+
+/-- **Control** (version 2): the zone statement is not vacuous; GET A does not have every zone of 12 faces. -/
+theorem getA_control_zones12 : ¬ EveryZoneHas getAFaces 12 := GET.A.getA_not_zones12
+
+/-- **Control** (version 2): GET A and GET B both have 32 corners, so the number of corners does not tell them apart. -/
+theorem getA_getB_control_corners : (cornerSet getAFaces).ncard = 32 ∧ (cornerSet getBFaces).ncard = 32 := GET.A.corners_32
 
 end GrunbaumK10

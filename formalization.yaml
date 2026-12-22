@@ -36,6 +36,14 @@ project:
     researchers on parallelohedra and space-filling polyhedra (nonconvex
     parallelohedra, Venkov-McMullen belt theory) and on golden-rhombohedron
     polyhedra.
+    Version 2 adds GET A: with the 30 faces of GET A and of GET B written in
+    the paper's six-axis notation, both are proved to have all the properties
+    above (getA_k10, getB_k10); they tile space by the same lattice and both
+    have volume 20 + 32 phi (getA_getB_one_lattice); and no isometry of space,
+    of either hand, carries the corners of GET A onto the corners of GET B
+    (getA_getB_not_congruent), shown by the number of ordered pairs of corners
+    at distance sqrt 8 (4 against 6). Two control theorems show that GET A does
+    not have every zone of 12 faces and that both solids have 32 corners.
   authors:
     - name: "DICTO"
       orcid: "0009-0001-2620-2036"
@@ -187,14 +195,16 @@ sources:
         github: "DICTOR-Master"
     id: "doi:10.5281/zenodo.24389006"
     type: "paper"
-    location: "Zenodo preprint (paper #115), 20 November 2026, version 1: doi:10.5281/zenodo.24389007 (all versions: doi:10.5281/zenodo.24389006); not peer reviewed"
+    location: "Zenodo preprint (paper #115), Version 3, 24 November 2026: doi:10.5281/zenodo.24491349 (all versions: doi:10.5281/zenodo.24389006); not peer reviewed"
     relationship: "formalizes"
     note: >-
-      Theorem 1 of this paper (GET B: a rhombic monohedral parallelohedron of
-      spherical type with every zone of exactly 10 faces, tiling space by lattice
-      translates) is the statement formalized here. The paper's other results
-      (GET A, the non-congruence of GET A and GET B, the C(6) classification) are
-      not part of this entry.
+      Theorem 1 of this paper (GET A and GET B: rhombic monohedral
+      parallelohedra of spherical type with every zone of exactly 10 faces,
+      tiling space by lattice translates) and Theorem 2 in part (GET A and GET B
+      are not congruent, even as mirror images; one lattice; one volume
+      20 + 32 phi) are formalized here. Not part of this entry: the symmetry
+      groups and the 16 cell types of Theorem 2, Propositions 6 and 7, the
+      classification of Theorem 10 in class C(6), Proposition 11, and k >= 12.
     author_endorsement: "participated"
 
 related_formalizations: []
@@ -202,10 +212,16 @@ related_formalizations: []
 status:
   scope: >-
     Proved: existence (grunbaum_k10, grunbaum_k10_parallelohedron) with the
-    witness GET B, and the two calibration theorems (cube_everyZoneHas,
-    rhombicDodecahedron_everyZoneHas). Not formalized: the sibling solid GET A
-    and the non-congruence of GET A and GET B; the classification of the
-    computational study; k >= 12. The statement is existential: one witness.
+    witness GET B; the same properties for the named solids GET A and GET B
+    (getA_k10, getB_k10); one lattice and one volume for both
+    (getA_getB_one_lattice); GET A and GET B are not congruent
+    (getA_getB_not_congruent, for the corner sets); the two calibration
+    theorems (cube_everyZoneHas, rhombicDodecahedron_everyZoneHas) and two
+    controls (getA_control_zones12, getA_getB_control_corners). Not
+    formalized: the symmetry groups (orders 4 and 3) and the 16 cell types of
+    Theorem 2; the classification of the computational study (Theorem 10 in
+    class C(6), the indentation search of Proposition 7); k >= 12, which the
+    paper leaves open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -222,9 +238,13 @@ automation:
         v4.35.0-rc2 on Linux compute machines; decide +kernel only (no
         native_decide). The proofs were first written for GET A (17 November
         2026) and carried over to GET B by regenerating the witness data; every
-        exact fact is re-decided by the kernel.
+        exact fact is re-decided by the kernel. Version 2 (22 December 2026):
+        the GET A proof of 17 November 2026 was put back as the modules GET/A
+        on the generic lemmas of the GET B library, and the six-axis faces,
+        the lattice and volume theorems, the non-congruence by an exact count
+        of corner pairs and the controls were written by the agent.
       cost:
-        wall_time: "about two days (17 and 20 November 2026)"
+        wall_time: "about two days (17 and 20 November 2026), and one day for version 2 (22 December 2026)"
         spend_usd: "subscription-based"
         hardware: "local Linux machines"
       prompting_notes: >-
@@ -259,7 +279,15 @@ fidelity:
     disjoint interiors it gives the standard notion. (6) Congruence of faces is
     Mathlib's Congruent on the four corners up to relabelling (equivalent to an
     isometry of space taking one face onto the other); the golden ratio of the
-    diagonals is stated with Mathlib's Real.goldenRatio.
+    diagonals is stated with Mathlib's Real.goldenRatio. (7) Non-congruence of
+    GET A and GET B is stated for their corner sets (the corners of the 30
+    faces): no isometry of space (Mathlib's IsometryEquiv, either hand) carries
+    one onto the other. The paper states it for the solids; an isometry of the
+    solids would carry corners to corners, but the corners of a solid are not
+    defined from the set in this entry. (8) The faces of GET A and GET B are
+    written in the six-axis notation of the paper's Table 1, with the axes
+    (1, phi, 0), (-1, phi, 0), (0, 1, phi), (0, -1, phi), (phi, 0, 1),
+    (-phi, 0, 1); the solids are the ones of spherical type with these faces.
 
 review:
   status: "self-assessed"
@@ -301,6 +329,31 @@ alignment:
       status: "proved"
     - source: "calibration of the zone definition (rhombic dodecahedron: 6)"
       lean: "GrunbaumK10.rhombicDodecahedron_everyZoneHas"
+      module: "Challenge"
+      status: "proved"
+    - source: "paper #115, Theorem 1 for GET A"
+      lean: "GrunbaumK10.getA_k10"
+      module: "Challenge"
+      status: "proved"
+    - source: "paper #115, Theorem 1 for GET B, with the faces named"
+      lean: "GrunbaumK10.getB_k10"
+      module: "Challenge"
+      status: "proved"
+    - source: "paper #115, Theorem 2: one lattice, volume 20 + 32 phi"
+      lean: "GrunbaumK10.getA_getB_one_lattice"
+      module: "Challenge"
+      status: "proved"
+    - source: "paper #115, Theorem 2: GET A and GET B are not congruent, even as mirror images"
+      lean: "GrunbaumK10.getA_getB_not_congruent"
+      module: "Challenge"
+      status: "proved"
+      note: "Stated for the corner sets (fidelity item 7)."
+    - source: "control: GET A does not have every zone of 12 faces"
+      lean: "GrunbaumK10.getA_control_zones12"
+      module: "Challenge"
+      status: "proved"
+    - source: "control: GET A and GET B both have 32 corners"
+      lean: "GrunbaumK10.getA_getB_control_corners"
       module: "Challenge"
       status: "proved"
 

@@ -16,12 +16,26 @@ that "no information is available for any k ≥ 10". The Challenge proves an exa
 2. **`grunbaum_k10_parallelohedron`**: the same in Grünbaum's own terms (some set of translates tiles space).
 3. **`cube_everyZoneHas`**, **`rhombicDodecahedron_everyZoneHas`**: calibration of the zone definition, which gives 4
    for the cube and 6 for the rhombic dodecahedron.
+4. **`getA_k10`**, **`getB_k10`**: the same properties as in `grunbaum_k10` for the two named solids, GET A and GET B,
+   whose 30 faces `getAFaces`, `getBFaces` are written in the paper's six-axis notation: the face `(p; a b)` is the golden
+   rhombus `p₀e₀ + ⋯ + p₅e₅ + [0,1]eₐ + [0,1]e_b`, with `e₀, …, e₅` the six 5-fold axes of the icosahedron.
+5. **`getA_getB_one_lattice`**: GET A and GET B tile space by the translates of one lattice, and both have volume
+   20 + 32φ.
+6. **`getA_getB_not_congruent`**: no isometry of space, of either hand, carries the corners of GET A onto the corners
+   of GET B. An isometry keeps the number of ordered pairs of corners at distance √8, which is 4 for GET A and 6 for
+   GET B.
+7. **Controls.** `getA_control_zones12`: GET A does not have every zone of 12 faces, so the zone statement can fail.
+   `getA_getB_control_corners`: both solids have 32 corners, so the number of corners does not tell them apart.
 
 The witness is DICTO's Grünbaum–Escher Triacontahedron **GET B**: the rhombic triacontahedron less four oblate golden
-rhombohedra, a union of 16 golden rhombohedra. It is not part of the statement.
+rhombohedra, a union of 16 golden rhombohedra. It is not part of the statement of `grunbaum_k10`. Its sibling **GET A**
+is the triacontahedron less four other oblate golden rhombohedra; theorems 4 to 7 name both solids by their faces.
 
 - `Challenge.lean`: the definitions and the four statements, with every proof `sorry`. It imports only Mathlib.
-- `Solution.lean`: the four proofs, from the library.
+- `Solution.lean`: the proofs, from the library.
+- `GET/A/`: GET A (17 modules, namespace `GET.A`): the exact data and certificates of GET A and the proofs for it, on
+  the generic lemmas of `GET/`; `GET/A/Compare.lean` identifies the six-axis faces of the Challenge with the library's
+  faces and proves the lattice, volume, non-congruence and control theorems.
 - `GET/`: the library (23 modules, namespace `GET`): exact arithmetic in ℤ[φ] with a verified embedding into ℝ; zone
   certificates with a generic soundness lemma; the cells, the lattice, separation of the cells and of the neighbouring
   translates; volume = covolume (20 + 32φ) and Mathlib's `ZSpan` fundamental domains for the cover; the frontier as
@@ -29,7 +43,7 @@ rhombohedra, a union of 16 golden rhombohedra. It is not part of the statement.
   `GET/Statement.lean` repeats the Challenge's definitions word for word. The exact data and certificates are written
   by Python generators; every one of them is re-decided by the kernel (`decide +kernel`).
 
-Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. The four theorems depend only on the axioms
+Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. The ten theorems depend only on the axioms
 `propext`, `Classical.choice` and `Quot.sound`. Neither `sorry` nor `native_decide` is used. Every Lean file uses the
 module system.
 
@@ -59,23 +73,26 @@ They check the source rules and run `lake comparator` the way Palomar does.
 - **The paper.** DICTO, *Ten Faces in Every Zone: Grünbaum's Question at k = 10 — The DICTO Grünbaum–Escher
   Triacontahedron (GET A and GET B)* (paper #115), Zenodo, 2026. DICTO DOI:
   [10.5281/zenodo.24389006](https://doi.org/10.5281/zenodo.24389006) (all versions).
-- **The Palomar entry.** Submitted to Palomar (registration pending).
-- **The repository commit.** github.com/DICTOR-Master/grunbaum-k10-lean, commit
-  `a6b16c25d80fa90ea28259bad6a53d7e81d01779` (the commit submitted to Palomar). Later commits change only metadata and
-  documentation, not the Lean files.
+- **The Palomar entry.** PALOMAR-2026-11-20-000013.
+- **The repository commit.** github.com/DICTOR-Master/grunbaum-k10-lean, the commit you used (the Palomar record names
+  the registered commit).
 
 `CITATION.cff` holds the same data in machine-readable form (GitHub shows it under "Cite this repository").
 
 ### What the library offers
 
-The four theorems of the Challenge are listed above (namespace `GrunbaumK10`). Their definitions (`Parallelogram`,
+The theorems of the Challenge are listed above (namespace `GrunbaumK10`). Their definitions (`Parallelogram`,
 `IsSphericalPolyhedron`, `IsRhombicMonohedral`, `zone`, `EveryZoneHas`, `lattice`, `TilesByTranslates`,
-`IsParallelohedron`, `FaceToFace`) are repeated word for word in `GET/Statement.lean`. The library `GET/` (namespace `GET`)
+`IsParallelohedron`, `FaceToFace`, `sixAxes`, `sixAxisFace`, `getAFaces`, `getBFaces`, `cornerSet`) are repeated word for word in `GET/Statement.lean`. The library `GET/` (namespace `GET`)
 contains:
 
 - The witness. `PB` (GET B as a union of 16 golden rhombohedra, `GET/Tiling.lean`), its faces `FB` (`GET/Faces.lean`)
   and lattice basis `bB` (`GET/Tiling.lean`), with `PB_spherical`, `PB_tiles` and `FB_faceToFace` (`GET/Main.lean`),
   `FB_zones` and `FB_golden` (`GET/Faces.lean`), `PB_cover` (`GET/Cover.lean`) and `PB_disjoint` (`GET/Tiling.lean`).
+- GET A (namespace `GET.A`). `PA` (`GET/A/Tiling.lean`) and its faces `FA` (`GET/A/Faces.lean`), on the same lattice
+  basis `bB`, with `PA_spherical`, `PA_tiles` and `FA_faceToFace` (`GET/A/Main.lean`). In `GET/A/Compare.lean`:
+  `getAFaces_eq`, `getBFaces_eq` (the six-axis faces are `FA`, `FB`), `volume_PA_value`, `volume_PB_value`,
+  `ncard_pairsAt_image` (an isometry keeps the number of ordered pairs at a given distance) and `not_congruent`.
 - Exact arithmetic in ℤ[φ]. `ZPhi` with `+`, `-`, `*` and the evaluation `ZPhi.toReal`, which commutes with them
   (`ZPhi.toReal_add`, `ZPhi.toReal_mul`, …); the exact sign test `ZPhi.pos`, with `ZPhi.pos_sound`
   (`GET/ZPhi.lean`) and its converse `pos_complete` (`GET/Solid.lean`).
@@ -95,13 +112,13 @@ the same toolchain and Mathlib. In `lakefile.toml`:
 [[require]]
 name = "GrunbaumK10"
 git = "https://github.com/DICTOR-Master/grunbaum-k10-lean.git"
-rev = "a6b16c25d80fa90ea28259bad6a53d7e81d01779"
+rev = "main"
 ```
 
-Then import the modules you need, for example:
+Pin `rev` to the commit you used. Then import the modules you need, for example:
 
 ```lean
-import GET.Main
+import GET.A.Compare
 import GET.Zones
 ```
 
@@ -116,4 +133,10 @@ The Lean code: Apache-2.0 (see `LICENSE`). Copyright 2026 DICTO. The paper #115:
 
 ## Paper
 
-The statement formalized here is Theorem 1 of DICTO, *Ten Faces in Every Zone: Grünbaum's Question at k = 10* (paper #115), DICTO DOI 10.5281/zenodo.24389006.
+The statements formalized here are Theorem 1 (for GET A and for GET B) and Theorem 2 in part (non-congruence, one
+lattice, one volume) of DICTO, *Ten Faces in Every Zone: Grünbaum's Question at k = 10* (paper #115, Version 3), DICTO
+DOI 10.5281/zenodo.24389006. Not formalized: the symmetry groups and the 16 cell types of Theorem 2, Propositions 6 and
+7, the classification of Theorem 10 in class C(6), Proposition 11, and the question for k ≥ 12, which the paper leaves
+open.
+
+Submission, when the author decides: <https://submit.palomar-registry.org/>.

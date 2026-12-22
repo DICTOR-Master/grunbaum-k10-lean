@@ -5,7 +5,13 @@
     "GrunbaumK10.cube_everyZoneHas",
     "GrunbaumK10.rhombicDodecahedron_everyZoneHas",
     "GrunbaumK10.grunbaum_k10",
-    "GrunbaumK10.grunbaum_k10_parallelohedron"
+    "GrunbaumK10.grunbaum_k10_parallelohedron",
+    "GrunbaumK10.getA_k10",
+    "GrunbaumK10.getB_k10",
+    "GrunbaumK10.getA_getB_one_lattice",
+    "GrunbaumK10.getA_getB_not_congruent",
+    "GrunbaumK10.getA_control_zones12",
+    "GrunbaumK10.getA_getB_control_corners"
   ],
   "definition_names": [],
   "permitted_axioms": [

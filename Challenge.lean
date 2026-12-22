@@ -31,6 +31,13 @@ tiling is a special case, so the main statement here is stronger. The second the
 
 **Witness (in the Solution, not part of the statement).** DICTO's Grünbaum–Escher Triacontahedron (GET B): the
 rhombic triacontahedron less four oblate golden rhombohedra, the union of 16 golden rhombohedra.
+
+**Version 2: GET A and GET B by name.** The definitions `sixAxes`, `sixAxisFace`, `getAFaces` and `getBFaces` give the
+30 faces of GET A and of GET B in the six-axis notation of DICTO's paper #115. `getA_k10` and `getB_k10` state the
+properties above for these two solids. `getA_getB_one_lattice` states that they tile space by the translates of one
+lattice and both have volume `20 + 32φ`. `getA_getB_not_congruent` states that no isometry of space, of either hand,
+carries the corners of GET A onto the corners of GET B. Two controls: GET A does not have every zone of 12 faces, and
+both solids have 32 corners.
 -/
 
 namespace GrunbaumK10
@@ -165,6 +172,50 @@ def rhombicDodecahedronFaces : Fin 12 → Parallelogram := ![
   ⟨!₂[-1, -1, 1], !₂[1, -1, -1], !₂[1, 1, 1]⟩,
   ⟨!₂[-1, -1, -1], !₂[1, -1, 1], !₂[1, 1, -1]⟩]
 
+/-! ## The two solids GET A and GET B (version 2)
+
+The faces of DICTO's Grünbaum–Escher Triacontahedra, given in the six-axis notation of paper #115 (Table 1): the face
+`(p; a b)` is the golden rhombus `p₀e₀ + ⋯ + p₅e₅ + [0,1]eₐ + [0,1]e_b`, where `e₀, …, e₅` are the six 5-fold axes of
+the icosahedron. -/
+
+/-- the six 5-fold axes of the icosahedron `(1,φ,0), (-1,φ,0), (0,1,φ), (0,-1,φ), (φ,0,1), (-φ,0,1)` -/
+noncomputable def sixAxes : Fin 6 → Space := ![
+  !₂[1, Real.goldenRatio, 0], !₂[-1, Real.goldenRatio, 0], !₂[0, 1, Real.goldenRatio],
+  !₂[0, -1, Real.goldenRatio], !₂[Real.goldenRatio, 0, 1], !₂[-Real.goldenRatio, 0, 1]]
+
+/-- the face `(p; a b)`: the parallelogram `Σ pₖ eₖ + [0,1]eₐ + [0,1]e_b` -/
+noncomputable def sixAxisFace (p : Fin 6 → ℤ) (a b : Fin 6) : Parallelogram :=
+  ⟨∑ k, (p k : ℝ) • sixAxes k, sixAxes a, sixAxes b⟩
+
+/-- the 30 faces of GET A -/
+noncomputable def getAFaces : Fin 30 → Parallelogram := ![
+  sixAxisFace ![0, 0, 0, 0, 0, 0] 0 1, sixAxisFace ![0, 0, 0, 0, 0, 0] 0 4, sixAxisFace ![0, 0, 0, 0, 0, 0] 1 5,
+  sixAxisFace ![0, 0, 0, 0, 0, 0] 3 4, sixAxisFace ![0, 0, 0, 0, 0, 0] 3 5, sixAxisFace ![0, 0, 0, 0, 0, 1] 1 3,
+  sixAxisFace ![0, 0, 0, 0, 1, 0] 0 2, sixAxisFace ![0, 0, 0, 0, 1, 0] 2 3, sixAxisFace ![0, 0, 0, 1, 0, 0] 4 5,
+  sixAxisFace ![0, 0, 0, 1, 0, 1] 1 2, sixAxisFace ![0, 0, 0, 1, 0, 1] 2 4, sixAxisFace ![0, 0, 0, 1, 1, 0] 2 5,
+  sixAxisFace ![0, 0, 1, 0, 1, 0] 0 3, sixAxisFace ![0, 0, 1, 1, 0, 1] 1 4, sixAxisFace ![0, 0, 1, 1, 1, 0] 0 1,
+  sixAxisFace ![0, 0, 1, 1, 1, 0] 1 5, sixAxisFace ![0, 1, 0, 0, 0, 0] 0 5, sixAxisFace ![0, 1, 0, 0, 0, 1] 0 2,
+  sixAxisFace ![0, 1, 0, 0, 0, 1] 2 3, sixAxisFace ![0, 1, 1, 0, 0, 1] 0 3, sixAxisFace ![0, 1, 1, 1, 0, 1] 0 4,
+  sixAxisFace ![0, 1, 1, 1, 1, 0] 0 5, sixAxisFace ![1, 0, 0, 0, 0, 0] 1 2, sixAxisFace ![1, 0, 0, 0, 0, 0] 2 4,
+  sixAxisFace ![1, 0, 1, 0, 0, 0] 1 4, sixAxisFace ![1, 0, 1, 0, 1, 0] 1 3, sixAxisFace ![1, 1, 0, 0, 0, 0] 2 5,
+  sixAxisFace ![1, 1, 1, 0, 0, 0] 3 4, sixAxisFace ![1, 1, 1, 0, 0, 0] 3 5, sixAxisFace ![1, 1, 1, 1, 0, 0] 4 5]
+
+/-- the 30 faces of GET B -/
+noncomputable def getBFaces : Fin 30 → Parallelogram := ![
+  sixAxisFace ![0, 0, 0, 0, 0, 0] 0 1, sixAxisFace ![0, 0, 0, 0, 0, 0] 0 4, sixAxisFace ![0, 0, 0, 0, 0, 0] 1 5,
+  sixAxisFace ![0, 0, 0, 0, 0, 0] 4 5, sixAxisFace ![0, 0, 0, 0, 0, 1] 1 3, sixAxisFace ![0, 0, 0, 0, 0, 1] 3 4,
+  sixAxisFace ![0, 0, 0, 0, 1, 0] 0 2, sixAxisFace ![0, 0, 0, 0, 1, 0] 2 3, sixAxisFace ![0, 0, 0, 0, 1, 0] 3 5,
+  sixAxisFace ![0, 0, 0, 1, 0, 1] 1 2, sixAxisFace ![0, 0, 0, 1, 0, 1] 2 4, sixAxisFace ![0, 0, 0, 1, 1, 0] 2 5,
+  sixAxisFace ![0, 0, 1, 0, 1, 0] 0 3, sixAxisFace ![0, 0, 1, 1, 0, 1] 1 4, sixAxisFace ![0, 0, 1, 1, 1, 0] 0 1,
+  sixAxisFace ![0, 0, 1, 1, 1, 0] 1 5, sixAxisFace ![0, 1, 0, 0, 0, 0] 0 5, sixAxisFace ![0, 1, 0, 0, 0, 1] 0 2,
+  sixAxisFace ![0, 1, 0, 0, 0, 1] 2 3, sixAxisFace ![0, 1, 1, 0, 0, 1] 0 3, sixAxisFace ![0, 1, 1, 1, 0, 1] 0 4,
+  sixAxisFace ![0, 1, 1, 1, 1, 0] 0 5, sixAxisFace ![1, 0, 0, 0, 0, 0] 1 2, sixAxisFace ![1, 0, 0, 0, 0, 0] 2 4,
+  sixAxisFace ![1, 0, 1, 0, 0, 0] 1 4, sixAxisFace ![1, 0, 1, 0, 1, 0] 1 3, sixAxisFace ![1, 1, 0, 0, 0, 0] 2 5,
+  sixAxisFace ![1, 1, 1, 0, 0, 0] 4 5, sixAxisFace ![1, 1, 1, 0, 0, 1] 3 4, sixAxisFace ![1, 1, 1, 0, 1, 0] 3 5]
+
+/-- the corners of a list of faces -/
+def cornerSet {m : ℕ} (F : Fin m → Parallelogram) : Set Space := ⋃ i, range (F i).corners
+
 -- END DEFINITIONS
 
 /-- **Calibration: the zones of the cube have 4 faces.** -/
@@ -189,6 +240,46 @@ theorem grunbaum_k10 :
 theorem grunbaum_k10_parallelohedron :
     ∃ (m : ℕ) (P : Set Space) (F : Fin m → Parallelogram),
       IsSphericalPolyhedron P F ∧ IsRhombicMonohedral F ∧ EveryZoneHas F 10 ∧ IsParallelohedron P := by
+  sorry
+
+/-- **GET A** (version 2): with the faces `getAFaces`, GET A is a polyhedron of spherical type with 30 congruent golden
+rhombic faces, every zone of exactly 10 faces, that tiles space face to face by the translates of a lattice. -/
+theorem getA_k10 :
+    ∃ (P : Set Space) (b : Fin 3 → Space),
+      IsSphericalPolyhedron P getAFaces ∧ IsRhombicMonohedral getAFaces ∧ (∀ i, (getAFaces i).IsGoldenRhombus) ∧
+      EveryZoneHas getAFaces 10 ∧ LinearIndependent ℝ b ∧ TilesByTranslates P (lattice b) ∧
+      FaceToFace getAFaces (lattice b) := by
+  sorry
+
+/-- **GET B** (version 2): the same for the faces `getBFaces` (the witness of `grunbaum_k10`). -/
+theorem getB_k10 :
+    ∃ (P : Set Space) (b : Fin 3 → Space),
+      IsSphericalPolyhedron P getBFaces ∧ IsRhombicMonohedral getBFaces ∧ (∀ i, (getBFaces i).IsGoldenRhombus) ∧
+      EveryZoneHas getBFaces 10 ∧ LinearIndependent ℝ b ∧ TilesByTranslates P (lattice b) ∧
+      FaceToFace getBFaces (lattice b) := by
+  sorry
+
+/-- **One lattice, one volume** (version 2): GET A and GET B tile space by the translates of the same lattice, and both
+have volume `20 + 32φ`. -/
+theorem getA_getB_one_lattice :
+    ∃ (PA PB : Set Space) (b : Fin 3 → Space),
+      IsSphericalPolyhedron PA getAFaces ∧ IsSphericalPolyhedron PB getBFaces ∧ LinearIndependent ℝ b ∧
+      TilesByTranslates PA (lattice b) ∧ TilesByTranslates PB (lattice b) ∧
+      MeasureTheory.volume PA = ENNReal.ofReal (20 + 32 * Real.goldenRatio) ∧
+      MeasureTheory.volume PB = ENNReal.ofReal (20 + 32 * Real.goldenRatio) := by
+  sorry
+
+/-- **GET A and GET B are not congruent** (version 2): no isometry of space, of either hand, carries the corners of
+GET A onto the corners of GET B. -/
+theorem getA_getB_not_congruent : ¬ ∃ e : Space ≃ᵢ Space, e '' cornerSet getAFaces = cornerSet getBFaces := by
+  sorry
+
+/-- **Control** (version 2): the zone statement is not vacuous; GET A does not have every zone of 12 faces. -/
+theorem getA_control_zones12 : ¬ EveryZoneHas getAFaces 12 := by
+  sorry
+
+/-- **Control** (version 2): GET A and GET B both have 32 corners, so the number of corners does not tell them apart. -/
+theorem getA_getB_control_corners : (cornerSet getAFaces).ncard = 32 ∧ (cornerSet getBFaces).ncard = 32 := by
   sorry
 
 end GrunbaumK10
