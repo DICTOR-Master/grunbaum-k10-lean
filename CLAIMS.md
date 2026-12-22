@@ -1,7 +1,7 @@
 # Claims and the theorems that prove them
 
 Each line: claim :: kind :: checked theorems :: why the theorems prove the claim itself and not only instances of it.
-Claims of #115 (Version 3, DICTO DOI 10.5281/zenodo.24389006) formalised here and of the `Challenge.lean` header; what is
+Claims of #115 (Version 3, DICTO DOI 10.5281/zenodo.24491349 (all versions 10.5281/zenodo.24389006)) formalised here and of the `Challenge.lean` header; what is
 not formalised is listed in README.md and formalization.yaml.
 
 - Theorem 1 for GET B: GET B is a polyhedron of spherical type with 30 congruent golden rhombic faces, every zone of exactly 10 faces, that tiles space face to face by the translates of a lattice, so the answer to Grünbaum's question at k = 10 is yes :: construction :: grunbaum_k10, grunbaum_k10_parallelohedron, getB_k10 :: an existence statement, which one witness settles; getB_k10 names the witness by its 30 faces in the paper's six-axis notation (getBFaces); every property is the full definition of the Challenge (spherical type with a homeomorphism to the sphere, Mathlib's Congruent, the zone as a belt equal to all faces with a side of that direction, a lattice tiling with disjoint interiors, faces matched by lattice vectors)

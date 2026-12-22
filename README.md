@@ -31,7 +31,7 @@ The witness is DICTO's Grünbaum–Escher Triacontahedron **GET B**: the rhombic
 rhombohedra, a union of 16 golden rhombohedra. It is not part of the statement of `grunbaum_k10`. Its sibling **GET A**
 is the triacontahedron less four other oblate golden rhombohedra; theorems 4 to 7 name both solids by their faces.
 
-- `Challenge.lean`: the definitions and the four statements, with every proof `sorry`. It imports only Mathlib.
+- `Challenge.lean`: the definitions and the ten statements, with every proof `sorry`. It imports only Mathlib.
 - `Solution.lean`: the proofs, from the library.
 - `GET/A/`: GET A (17 modules, namespace `GET.A`): the exact data and certificates of GET A and the proofs for it, on
   the generic lemmas of `GET/`; `GET/A/Compare.lean` identifies the six-axis faces of the Challenge with the library's
@@ -134,8 +134,8 @@ The Lean code: Apache-2.0 (see `LICENSE`). Copyright 2026 DICTO. The paper #115:
 ## Paper
 
 The statements formalized here are Theorem 1 (for GET A and for GET B) and Theorem 2 in part (non-congruence, one
-lattice, one volume) of DICTO, *Ten Faces in Every Zone: Grünbaum's Question at k = 10* (paper #115, Version 3), DICTO
-DOI 10.5281/zenodo.24389006. Not formalized: the symmetry groups and the 16 cell types of Theorem 2, Propositions 6 and
+lattice, one volume) of DICTO, *Ten Faces in Every Zone: Grünbaum's Question at k = 10* (paper #115), Version 3, DICTO
+DOI 10.5281/zenodo.24491349 (all versions 10.5281/zenodo.24389006). Not formalized: the count of 60 edges in Theorem 1, the symmetry groups and the 16 cell types of Theorem 2, Propositions 6 and
 7, the classification of Theorem 10 in class C(6), Proposition 11, and the question for k ≥ 12, which the paper leaves
 open.
 
