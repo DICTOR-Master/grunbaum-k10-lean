@@ -135,7 +135,7 @@ theorem not_congruent : ¬ ∃ e : Space ≃ᵢ Space, e '' cornerSet getAFaces 
 
 /-! ## Controls -/
 
-/-- control: the zone statement is not vacuous; GET A does not have every zone of 12 faces -/
+/-- control: GET A does not have every zone of 12 faces (a consequence of `getA_k10`) -/
 theorem getA_not_zones12 : ¬ EveryZoneHas getAFaces 12 := by
   intro h
   rw [getAFaces_eq] at h

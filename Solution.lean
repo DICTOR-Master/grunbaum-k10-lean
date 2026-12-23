@@ -98,7 +98,8 @@ GET A onto the corners of GET B. -/
 theorem getA_getB_not_congruent : ¬ ∃ e : Space ≃ᵢ Space, e '' cornerSet getAFaces = cornerSet getBFaces :=
   GET.A.not_congruent
 
-/-- **Control** (version 2): the zone statement is not vacuous; GET A does not have every zone of 12 faces. -/
+/-- **Control** (version 2): GET A does not have every zone of 12 faces (a consequence of `getA_k10`, stated so that the
+comparison holds a false-for-12 instance of `EveryZoneHas`). -/
 theorem getA_control_zones12 : ¬ EveryZoneHas getAFaces 12 := GET.A.getA_not_zones12
 
 /-- **Control** (version 2): GET A and GET B both have 32 corners, so the number of corners does not tell them apart. -/

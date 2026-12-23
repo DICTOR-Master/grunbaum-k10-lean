@@ -15,9 +15,9 @@ project:
     faces?", where he wrote that "no information is available for any k >= 10".
     The witness is DICTO's Grunbaum-Escher Triacontahedron GET B: the rhombic
     triacontahedron less four oblate golden rhombohedra, a union of 16 golden
-    rhombohedra (its exact model also has 32 vertices and 60 edges; these
-    counts are properties of the witness, checked in the model, not part of the
-    theorem). Two calibration theorems check that the zone definition gives 4
+    rhombohedra (32 corners, a compared statement since version 2,
+    getA_getB_control_corners; its 60 edges are a property of the witness,
+    checked in the model, not part of any theorem). Two calibration theorems check that the zone definition gives 4
     for the cube and 6 for the rhombic dodecahedron. Earlier solids of the same
     family (the rhombic triacontahedron with four corners indented) were shown
     on the web as space-fillers, without proof, without zone sizes and without
@@ -25,8 +25,10 @@ project:
     G. Inchbald's dimpled rhombic triacontahedron, by 2023) and by J. Kostick
     (vZome, 2022), whose concavo-convex triacon array shows GET A, a sibling of
     GET B. So this entry does not claim the first example for k = 10. GET B
-    itself was not found in the sources checked. Since GET B is an indentation
-    of the triacontahedron and is proved here to be a parallelohedron, it is
+    itself was not found in the sources checked. GET B is an indentation
+    of the triacontahedron (by its construction from 16 of the 20 golden
+    rhombohedra, in the library, not a compared statement) and is proved here
+    to be a parallelohedron, so it is
     also a counterexample to Grunbaum's tentative remark (same paper) that
     "none of the other isozonohedra obtainable by indentation of F or T seem to
     be parallelohedra". The proof checks exact data in Z[phi] by kernel
@@ -202,7 +204,7 @@ sources:
       parallelohedra of spherical type with every zone of exactly 10 faces,
       tiling space by lattice translates) and Theorem 2 in part (GET A and GET B
       are not congruent, even as mirror images; one lattice; one volume
-      20 + 32 phi) are formalized here. Not part of this entry: the symmetry
+      20 + 32 phi) are formalized here. Not part of this entry: the count of 60 edges in Theorem 1, the symmetry
       groups and the 16 cell types of Theorem 2, Propositions 6 and 7, the
       classification of Theorem 10 in class C(6), Proposition 11, and k >= 12.
     author_endorsement: "participated"
@@ -218,10 +220,10 @@ status:
     (getA_getB_not_congruent, for the corner sets); the two calibration
     theorems (cube_everyZoneHas, rhombicDodecahedron_everyZoneHas) and two
     controls (getA_control_zones12, getA_getB_control_corners). Not
-    formalized: the symmetry groups (orders 4 and 3) and the 16 cell types of
-    Theorem 2; the classification of the computational study (Theorem 10 in
-    class C(6), the indentation search of Proposition 7); k >= 12, which the
-    paper leaves open.
+    formalized: the count of 60 edges in Theorem 1; the symmetry groups
+    (orders 4 and 3) and the 16 cell types of Theorem 2; Propositions 6 and 7
+    (7: the indentation search); the classification of Theorem 10 in class
+    C(6); Proposition 11; k >= 12, which the paper leaves open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -249,8 +251,7 @@ automation:
         hardware: "local Linux machines"
       prompting_notes: >-
         DICTO set the question, found and named the solids and chose GET B as
-        the witness; an independent statement review (17 November 2026) and
-        blind pre-scores of the entry (20 November 2026) were applied.
+        the witness.
   spend_usd: "subscription-based"
   notes: >-
     DICTO posed the formalization and directed the work; every definition,
@@ -295,11 +296,11 @@ review:
     - "none"
   notes: >-
     The definitions of the library (GET/Statement.lean) are generated from the
-    Challenge, so the Solution uses the Challenge's definitions verbatim. An
-    independent statement review (17 November 2026) found no definitional
-    trick. The comparator was run locally with Lean's kernel, NanoDa and
-    con-ron, and three altered copies (a changed constant, a changed
-    definition, a proof replaced by sorry) were each rejected. Literature (20
+    Challenge, so the Solution uses the Challenge's definitions verbatim. The
+    comparator was run locally with Lean's kernel, NanoDa and con-ron, and
+    three altered copies (a changed constant, a changed definition, a proof
+    replaced by sorry; controls run during development, not part of this
+    repository) were each rejected. Literature (20
     November 2026, free routes only): Grunbaum 2010 (author's version), his
     Supplement to Bilinski and Geombinatorics 2010 read; Hall's Sketchfab pages
     and metadata, Inchbald's page, and Kostick's page with its exported models

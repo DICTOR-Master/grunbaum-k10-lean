@@ -24,7 +24,7 @@ that "no information is available for any k ≥ 10". The Challenge proves an exa
 6. **`getA_getB_not_congruent`**: no isometry of space, of either hand, carries the corners of GET A onto the corners
    of GET B. An isometry keeps the number of ordered pairs of corners at distance √8, which is 4 for GET A and 6 for
    GET B.
-7. **Controls.** `getA_control_zones12`: GET A does not have every zone of 12 faces, so the zone statement can fail.
+7. **Controls.** `getA_control_zones12`: GET A does not have every zone of 12 faces (a consequence of `getA_k10`).
    `getA_getB_control_corners`: both solids have 32 corners, so the number of corners does not tell them apart.
 
 The witness is DICTO's Grünbaum–Escher Triacontahedron **GET B**: the rhombic triacontahedron less four oblate golden
